@@ -1,0 +1,11 @@
+Binaries/
+.vs/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.suo
+*.user
