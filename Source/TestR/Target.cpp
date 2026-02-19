@@ -7,11 +7,11 @@ ATarget::ATarget()
 {
     PrimaryActorTick.bCanEverTick = false;
 
-    // Создаём статический меш и делаем его корневым компонентом
+   
     MeshComponent = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
     RootComponent = MeshComponent;
 
-    // Настраиваем коллизию (можно уточнить под ваш канал)
+   
     MeshComponent->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
     MeshComponent->SetCollisionResponseToAllChannels(ECR_Block);
     MeshComponent->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
@@ -19,13 +19,13 @@ ATarget::ATarget()
 
 void ATarget::HitTarget()
 {
-    // Меняем материал на красный, если задан HitMaterial
+    // Меняем материал на красный
     if (HitMaterial && MeshComponent)
     {
         MeshComponent->SetMaterial(0, HitMaterial);
     }
 
-    // Показываем сообщение для отладки (необязательно)
+    //отладк а
     if (GEngine)
     {
         GEngine->AddOnScreenDebugMessage(-1, 2.0f, FColor::Red, TEXT("Target Hit!"));
@@ -37,6 +37,6 @@ void ATarget::HitTarget()
 
 void ATarget::DestroyTarget()
 {
-    // Уничтожаем актора
+    //Дестрой
     Destroy();
 }

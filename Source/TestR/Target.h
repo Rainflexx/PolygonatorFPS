@@ -17,7 +17,7 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Target")
     class UStaticMeshComponent* MeshComponent;
 
-    // Материал по умолчанию (можно назначить в блюпринте)
+    // Материал по умолчанию 
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Target")
     class UMaterialInterface* DefaultMaterial;
 

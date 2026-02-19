@@ -31,7 +31,6 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Input")
     class UInputAction* FireAction;
 
-    //void Move(const FInputActionValue& Value);
     
     void MoveForward(const struct FInputActionValue& Value);
 

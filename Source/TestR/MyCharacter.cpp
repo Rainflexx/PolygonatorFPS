@@ -38,7 +38,6 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
     UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
     if (!EnhancedInputComponent) return;
 
-    // Привязка одномерных действий
     if (MoveForwardAction)
     {
         EnhancedInputComponent->BindAction(MoveForwardAction, ETriggerEvent::Triggered, this, &AMyCharacter::MoveForward);
@@ -64,7 +63,7 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 void AMyCharacter::MoveForward(const FInputActionValue& Value)
 {
-    float ForwardValue = Value.Get<float>();  // для одномерного действия
+    float ForwardValue = Value.Get<float>();  
 
     if (Controller != nullptr)
     {
@@ -77,7 +76,7 @@ void AMyCharacter::MoveForward(const FInputActionValue& Value)
 
 void AMyCharacter::MoveRight(const FInputActionValue& Value)
 {
-    float RightValue = Value.Get<float>();  // для одномерного действия
+    float RightValue = Value.Get<float>();  
 
     if (Controller != nullptr)
     {
@@ -90,7 +89,7 @@ void AMyCharacter::MoveRight(const FInputActionValue& Value)
 
 void AMyCharacter::Look(const FInputActionValue& Value)
 {
-    FVector2D LookAxisVector = Value.Get<FVector2D>();  // для двумерного действия (мышь)
+    FVector2D LookAxisVector = Value.Get<FVector2D>();  
     if (Controller != nullptr)
     {
         AddControllerYawInput(LookAxisVector.X);
@@ -101,23 +100,23 @@ void AMyCharacter::Fire(const FInputActionValue& Value)
 {
     if (!Controller) return;
 
-    // Получаем точку обзора камеры
+    
     FVector CameraLocation;
     FRotator CameraRotation;
     Controller->GetPlayerViewPoint(CameraLocation, CameraRotation);
 
     FVector Start = CameraLocation;
-    FVector End = Start + CameraRotation.Vector() * 10000.0f; // дальность 10000
+    FVector End = Start + CameraRotation.Vector() * 10000.0f; 
 
-    // Настройки трассировки
+    
     FCollisionQueryParams QueryParams;
-    QueryParams.AddIgnoredActor(this); // не попасть в себя
+    QueryParams.AddIgnoredActor(this); 
     QueryParams.bTraceComplex = true;
 
     FHitResult Hit;
     bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, QueryParams);
 
-    // Отладочная линия (будет видна в редакторе)
+    
     DrawDebugLine(GetWorld(), Start, End, bHit ? FColor::Red : FColor::Green, false, 2.0f, 0, 1.0f);
 
     if (bHit)
@@ -128,7 +127,7 @@ void AMyCharacter::Fire(const FInputActionValue& Value)
         }
         else
         {
-            // Логика для физических объектов
+            
             if (UPrimitiveComponent* HitComp = Hit.GetComponent())
             {
                 if (HitComp->IsSimulatingPhysics())
